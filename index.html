@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073c29">
+<title>Merry Xmas, Cousin Grace!!!</title>
+<style>
+@font-face {
+  font-family: Festive;
+  src: url("festive.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --green: #073c29;
+  --red: #d82331;
+  --snow: #fff8e6;
+  --edge: clamp(12px, 2.4vmin, 26px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body {
+  background: radial-gradient(ellipse at 50% 42%, #146542 0%, #0b4a32 45%, #052b20 100%);
+  display: grid;
+  place-items: center;
+  font-family: Festive, Georgia, serif;
+}
+.card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 1200px;
+  height: 100vh;
+  height: 100dvh;
+  padding: max(var(--edge), env(safe-area-inset-top))
+           max(var(--edge), env(safe-area-inset-right))
+           max(var(--edge), env(safe-area-inset-bottom))
+           max(var(--edge), env(safe-area-inset-left));
+}
+.frame {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: clamp(5px, 1.9vmin, 22px);
+  padding: clamp(23px, 4.6vmin, 45px) clamp(15px, 3.6vmin, 40px);
+  border-radius: clamp(12px, 3vmin, 32px);
+  box-shadow: inset 0 0 0 2px #123d27, inset 0 0 0 3px #072a1a, 0 0 35px #0b331e55;
+  background: radial-gradient(ellipse at center, #24744922, #042b1433);
+}
+.greeting {
+  z-index: 2;
+  position: relative;
+  color: var(--red);
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(25px, min(10.3vw, 10.1dvh), 98px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin: 0;
+  padding: .065em 0 .12em;
+  white-space: nowrap;
+  -webkit-text-stroke: clamp(1.4px, .43vmin, 4px) var(--snow);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #8b1420, 0 5px 8px #031b1280;
+}
+.greeting.bottom {
+  font-size: clamp(19px, min(7.9vw, 8.5dvh), 81px);
+  letter-spacing: -0.045em;
+}
+.video-area {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  z-index: 2;
+}
+.video-shell {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 512 / 910;
+}
+video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 512 / 910;
+  object-fit: contain;
+  background: #000;
+  border-radius: clamp(7px, 1.4vmin, 14px);
+  box-shadow: 0 0 0 2px #fff4d6b5, 0 0 0 5px #133a28, 0 12px 32px #031b12aa;
+}
+@supports (width: 1cqw) {
+   .video-shell { width: min(100cqw, calc(100cqh * 512 / 910)); }
+  video { width: 100%; }
+}
+video:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: contain;
+}
+video:focus-visible, .fullscreen:focus-visible { outline: 3px solid var(--snow); outline-offset: 4px; }
+.fullscreen {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #ffffff74;
+  border-radius: 8px;
+  background: #0009;
+  color: white;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fullscreen:hover { background: #000c; }
+.fullscreen[hidden] { display: none; }
+.corners {
+  width: 17px;
+  height: 17px;
+  background:
+    linear-gradient(currentColor,currentColor) left top / 6px 2px,
+    linear-gradient(currentColor,currentColor) left top / 2px 6px,
+    linear-gradient(currentColor,currentColor) right top / 6px 2px,
+    linear-gradient(currentColor,currentColor) right top / 2px 6px,
+    linear-gradient(currentColor,currentColor) left bottom / 6px 2px,
+    linear-gradient(currentColor,currentColor) left bottom / 2px 6px,
+    linear-gradient(currentColor,currentColor) right bottom / 6px 2px,
+    linear-gradient(currentColor,currentColor) right bottom / 2px 6px;
+  background-repeat: no-repeat;
+}
+.lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.light {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--angle));
+}
+.socket {
+  position: absolute;
+  width: clamp(7px, 1.2vmin, 12px);
+  height: clamp(6px, 1vmin, 10px);
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -34%);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #071e14, #326245 48%, #0b281c);
+  border: 1px solid #082619;
+}
+.bulb {
+  position: absolute;
+  display: block;
+  top: clamp(4px, .7vmin, 7px);
+  left: 0;
+  transform: translateX(-50%);
+  width: clamp(8px, 1.55vmin, 15px);
+  height: clamp(15px, 2.7vmin, 26px);
+  border-radius: 45% 45% 48% 48% / 32% 32% 65% 65%;
+  background: radial-gradient(ellipse at 31% 23%, #fff9dc 0%, var(--tint) 20%, var(--color) 65%, var(--shade) 100%);
+  box-shadow: 0 0 7px var(--color), 0 0 15px var(--color);
+  opacity: .93;
+  animation: twinkle var(--duration) var(--delay) ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .93; filter: brightness(1.13); box-shadow: 0 0 9px var(--color), 0 0 20px var(--color); }
+  29% { opacity: .42; filter: brightness(.67); box-shadow: 0 0 3px var(--color); }
+  61% { opacity: 1; filter: brightness(1.25); box-shadow: 0 0 11px var(--color), 0 0 24px var(--color); }
+  82% { opacity: .71; filter: brightness(.91); box-shadow: 0 0 5px var(--color), 0 0 11px var(--color); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; }
+}
+@media (max-width: 500px) {
+  .frame { padding-inline: 17px; }
+  .greeting.bottom { font-size: min(7.85vw, 8.5dvh); }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  .frame { padding-block: 20px; gap: 4px; }
+  .greeting { font-size: clamp(20px, 9.5dvh, 42px); }
+  .greeting.bottom { font-size: clamp(18px, 8.5dvh, 37px); }
+}
+</style>
+</head>
+<body>
+<main class="card">
+  <section class="frame" aria-label="Christmas greeting for Cousin Grace">
+    <div class="lights" aria-hidden="true"></div>
+    <h1 class="greeting">MERRY XMAS</h1>
+    <div class="video-area">
+      <div class="video-shell">
+        <video controls playsinline webkit-playsinline preload="metadata" poster="poster.jpg" aria-label="Christmas video for Cousin Grace">
+          <source src="cameo.mp4" type="video/mp4">
+          Your browser does not support this video. <a href="cameo.mp4">Open the video.</a>
+        </video>
+        <button class="fullscreen" type="button" aria-label="View video in fullscreen" title="Fullscreen" hidden><span class="corners" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <p class="greeting bottom">COUSIN GRACE!!!</p>
+  </section>
+</main>
+<script>
+const video = document.querySelector("video");
+const fullscreen = document.querySelector(".fullscreen");
+if ((document.fullscreenEnabled && video.requestFullscreen) || video.webkitEnterFullscreen) {
+  fullscreen.hidden = false;
+  fullscreen.addEventListener("click", async () => {
+    if (document.fullscreenEnabled && video.requestFullscreen) {
+      try {
+        await video.requestFullscreen();
+        return;
+      } catch (error) {
+        if (!video.webkitEnterFullscreen) return;
+      }
+    }
+    if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  });
+}
+const frame = document.querySelector(".frame");
+const lights = document.querySelector(".lights");
+const palette = [
+  ["#ff4549", "#ffad9d", "#a90920"],
+  ["#ffbe36", "#fff4b1", "#d57d13"],
+  ["#54d285", "#baffb9", "#18713e"],
+  ["#72b9ff", "#c2eaff", "#165bba"],
+  ["#ffefd1", "#fffdf6", "#d5ab65"],
+  ["#f26b8f", "#ffc0d3", "#b52359"]
+];
+let lastColor = -1;
+function makeLight(x, y, angle) {
+  const node = document.createElement("span");
+  node.className = "light";
+  let color = Math.floor(Math.random() * palette.length);
+  if (color === lastColor) color = (color + 1) % palette.length;
+  lastColor = color;
+  const [main, tint, shade] = palette[color];
+  node.style.cssText = `left:${x}px;top:${y}px;--angle:${angle}deg;--color:${main};--tint:${tint};--shade:${shade};--duration:${(3.5 + Math.random() * 4).toFixed(2)}s;--delay:-${(Math.random() * 8).toFixed(2)}s`;
+  node.innerHTML = '<span class="socket"></span><span class="bulb"></span>';
+  return node;
+}
+function drawLights() {
+  const {width, height} = frame.getBoundingClientRect();
+  const spacing = Math.max(29, Math.min(53, Math.min(width, height) * .065));
+  const inset = Math.max(15, Math.min(26, Math.min(width, height) * .05));
+  const positions = document.createDocumentFragment();
+  const horizontal = Math.max(3, Math.round((width - inset * 2) / spacing));
+  const vertical = Math.max(3, Math.round((height - inset * 2) / spacing));
+  for (let i = 0; i <= horizontal; i++) {
+    const x = inset + (width - inset * 2) * i / horizontal;
+    positions.append(makeLight(x, 1, 0), makeLight(x, height - 1, 180));
+  }
+  for (let i = 0; i <= vertical; i++) {
+    const y = inset + (height - inset * 2) * i / vertical;
+    positions.append(makeLight(1, y, -90), makeLight(width - 1, y, 90));
+  }
+  lights.replaceChildren(positions);
+}
+new ResizeObserver(drawLights).observe(frame);
+drawLights();
+</script>
+</body>
+</html>
